@@ -91,13 +91,14 @@ public class CardApplicationTesting {
         assertEquals(expected, actual);
     }
 
+
     @Test
     void entering12PhoneNumberTest() {
         driver.findElement(By.cssSelector("[data-test-id = name] input")).sendKeys("Иванов Иван");
-        driver.findElement(By.cssSelector("[data-test-id = phone] input")).sendKeys("+799988877666");
+        driver.findElement(By.cssSelector("[data-test-id = phone] input")).sendKeys("+790123456789");
         driver.findElement(By.cssSelector("[data-test-id = agreement]")).click();
         driver.findElement(By.className("button")).click();
-        String expected = "Телефон указан неверно. Должно быть 11 цифр, например: +79998887766";
+        String expected = "Телефон указан неверно. Должно быть 11 цифр, например, +79012345678.";
         String actual = driver.findElement(By.cssSelector("[data-test-id = phone].input_invalid .input__sub")).getText().trim();
         assertEquals(expected, actual);
     }
@@ -111,7 +112,6 @@ public class CardApplicationTesting {
         String actual = driver.findElement(By.cssSelector("[data-test-id = phone].input_invalid .input__sub")).getText().trim();
         assertEquals(expected, actual);
     }
-
 
 
 }
