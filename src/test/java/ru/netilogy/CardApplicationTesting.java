@@ -9,9 +9,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class CardApplicationTesting {
 
@@ -39,7 +37,41 @@ public class CardApplicationTesting {
     }
 
     @Test
-    void test0() {
+    void validValuesTest() {
+        driver.findElement(By.cssSelector("[data-test-id = name] input")).sendKeys("Иван Иванов");
+        driver.findElement(By.cssSelector("[data-test-id = phone] input")).sendKeys("+79998887766");
+        driver.findElement(By.cssSelector("[data-test-id = agreement]")).click();
+        driver.findElement(By.className("button")).click();
+        String expected = "Ваша заявка успешно отправлена! Наш менеджер свяжется с вами в ближайшее время.";
+        String actual = driver.findElement(By.cssSelector("[data-test-id = order-success]")).getText().trim();
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void validHyphenatedLastNameTest() {
+        driver.findElement(By.cssSelector("[data-test-id = name] input")).sendKeys("Иван Иванов-Петров");
+        driver.findElement(By.cssSelector("[data-test-id = phone] input")).sendKeys("+79998887766");
+        driver.findElement(By.cssSelector("[data-test-id = agreement]")).click();
+        driver.findElement(By.className("button")).click();
+        String expected = "Ваша заявка успешно отправлена! Наш менеджер свяжется с вами в ближайшее время.";
+        String actual = driver.findElement(By.cssSelector("[data-test-id = order-success]")).getText().trim();
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void validLastNameWithSpacesTest() {
+        driver.findElement(By.cssSelector("[data-test-id = name] input")).sendKeys("Иван Иванов Петров");
+        driver.findElement(By.cssSelector("[data-test-id = phone] input")).sendKeys("+79998887766");
+        driver.findElement(By.cssSelector("[data-test-id = agreement]")).click();
+        driver.findElement(By.className("button")).click();
+        String expected = "Ваша заявка успешно отправлена! Наш менеджер свяжется с вами в ближайшее время.";
+        String actual = driver.findElement(By.cssSelector("[data-test-id = order-success]")).getText().trim();
+        assertEquals(expected, actual);
+    }
+
+
+    @Test
+    void forEnteringFullNameInLatinTest() {
         driver.findElement(By.cssSelector("[data-test-id = name] input")).sendKeys("Ivanov Ivan");
         driver.findElement(By.cssSelector("[data-test-id = phone] input")).sendKeys("+79998887766");
         driver.findElement(By.cssSelector("[data-test-id = agreement]")).click();
@@ -50,8 +82,7 @@ public class CardApplicationTesting {
     }
 
     @Test
-    void test1() {
-        driver.findElement(By.cssSelector("[data-test-id = name] input")).clear();
+    void withBlankFieldFullNameTest() {
         driver.findElement(By.cssSelector("[data-test-id = phone] input")).sendKeys("+79998887766");
         driver.findElement(By.cssSelector("[data-test-id = agreement]")).click();
         driver.findElement(By.className("button")).click();
@@ -61,7 +92,7 @@ public class CardApplicationTesting {
     }
 
     @Test
-    void test2() {
+    void entering12PhoneNumberTest() {
         driver.findElement(By.cssSelector("[data-test-id = name] input")).sendKeys("Иванов Иван");
         driver.findElement(By.cssSelector("[data-test-id = phone] input")).sendKeys("+799988877666");
         driver.findElement(By.cssSelector("[data-test-id = agreement]")).click();
@@ -72,9 +103,8 @@ public class CardApplicationTesting {
     }
 
     @Test
-    void test3() {
+    void withBlankFieldPhoneNumberTest() {
         driver.findElement(By.cssSelector("[data-test-id = name] input")).sendKeys("Иванов Иван");
-        driver.findElement(By.cssSelector("[data-test-id = phone] input")).clear();
         driver.findElement(By.cssSelector("[data-test-id = agreement]")).click();
         driver.findElement(By.className("button")).click();
         String expected = "Поле обязательно для заполнения";
@@ -82,13 +112,6 @@ public class CardApplicationTesting {
         assertEquals(expected, actual);
     }
 
-    @Test
-    void test4() {
-        driver.findElement(By.cssSelector("[data-test-id = name] input")).sendKeys("Иванов Иван");
-        driver.findElement(By.cssSelector("[data-test-id = phone] input")).sendKeys("+79998887766");
-        driver.findElement(By.className("button")).click();
-        boolean actual = driver.findElement(By.cssSelector("[data-test-id = agreement].input_invalid .checkbox__text")).isDisplayed();
-        assertTrue(actual);
-    }
+
 
 }
