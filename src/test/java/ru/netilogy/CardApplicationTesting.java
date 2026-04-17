@@ -16,6 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class CardApplicationTesting {
 
     private WebDriver driver;
+
     @BeforeAll
     static void setup() {
         WebDriverManager.chromedriver().setup();
@@ -36,10 +37,11 @@ public class CardApplicationTesting {
         driver.quit();
         driver = null;
     }
-    1@Test
+
+    @Test
     void test0() {
-        driver.findElement(By.cssSelector("[data-test-id = name] input")).sendKeys("Tim Irina");
-        driver.findElement(By.cssSelector("[data-test-id = phone] input")).sendKeys("+79109105566");
+        driver.findElement(By.cssSelector("[data-test-id = name] input")).sendKeys("Ivanov Ivan");
+        driver.findElement(By.cssSelector("[data-test-id = phone] input")).sendKeys("+79998887766");
         driver.findElement(By.cssSelector("[data-test-id = agreement]")).click();
         driver.findElement(By.className("button")).click();
         String expected = "Имя и Фамилия указаные неверно. Допустимы только русские буквы, пробелы и дефисы.";
@@ -50,7 +52,7 @@ public class CardApplicationTesting {
     @Test
     void test1() {
         driver.findElement(By.cssSelector("[data-test-id = name] input")).clear();
-        driver.findElement(By.cssSelector("[data-test-id = phone] input")).sendKeys("+79109105566");
+        driver.findElement(By.cssSelector("[data-test-id = phone] input")).sendKeys("+79998887766");
         driver.findElement(By.cssSelector("[data-test-id = agreement]")).click();
         driver.findElement(By.className("button")).click();
         String expected = "Поле обязательно для заполнения";
@@ -60,18 +62,18 @@ public class CardApplicationTesting {
 
     @Test
     void test2() {
-        driver.findElement(By.cssSelector("[data-test-id = name] input")).sendKeys("Тим Ирина");
-        driver.findElement(By.cssSelector("[data-test-id = phone] input")).sendKeys("+791091055666");
+        driver.findElement(By.cssSelector("[data-test-id = name] input")).sendKeys("Иванов Иван");
+        driver.findElement(By.cssSelector("[data-test-id = phone] input")).sendKeys("+799988877666");
         driver.findElement(By.cssSelector("[data-test-id = agreement]")).click();
         driver.findElement(By.className("button")).click();
-        String expected = "Телефон указан неверно. Должно быть 11 цифр, например, +79012345678.";
+        String expected = "Телефон указан неверно. Должно быть 11 цифр, например: +79998887766";
         String actual = driver.findElement(By.cssSelector("[data-test-id = phone].input_invalid .input__sub")).getText().trim();
         assertEquals(expected, actual);
     }
 
     @Test
     void test3() {
-        driver.findElement(By.cssSelector("[data-test-id = name] input")).sendKeys("Тим Ирина");
+        driver.findElement(By.cssSelector("[data-test-id = name] input")).sendKeys("Иванов Иван");
         driver.findElement(By.cssSelector("[data-test-id = phone] input")).clear();
         driver.findElement(By.cssSelector("[data-test-id = agreement]")).click();
         driver.findElement(By.className("button")).click();
@@ -82,8 +84,8 @@ public class CardApplicationTesting {
 
     @Test
     void test4() {
-        driver.findElement(By.cssSelector("[data-test-id = name] input")).sendKeys("Тим Ирина");
-        driver.findElement(By.cssSelector("[data-test-id = phone] input")).sendKeys("+79109105566");
+        driver.findElement(By.cssSelector("[data-test-id = name] input")).sendKeys("Иванов Иван");
+        driver.findElement(By.cssSelector("[data-test-id = phone] input")).sendKeys("+79998887766");
         driver.findElement(By.className("button")).click();
         boolean actual = driver.findElement(By.cssSelector("[data-test-id = agreement].input_invalid .checkbox__text")).isDisplayed();
         assertTrue(actual);
